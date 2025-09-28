@@ -38,7 +38,7 @@ int main()
 	/*motor*/
 	DC_Motor_Init();
 	/*LCD*/
-	LCD_Init4BitMode();
+	LCD_Init8BitMode();
 	/*GIE Enable*/
 	GIE_Enable();
 	/*ENTI0 Init*/
@@ -119,10 +119,10 @@ int main()
 						 f1=1;
 						 USART_voidTRANSMIT('\n');
 						 USART_voidTRANSMIT('\r');
-						 LCD_SendInsturction4BitMode(0x01);
-						 LCD_SendString4BitMode("Password created");
-						 LCD_GoToXY4BitMode(0,1);
-						 LCD_SendString4BitMode("Successfully");
+						 LCD_SendInsturction8BitMode(0x01);
+						 LCD_SendString8BitMode("Password created");
+						 LCD_GoToXY8BitMode(0,1);
+						 LCD_SendString8BitMode("Successfully");
 					 }
 					 else if(f2==0 && user_Enter[5]=='2')
 					 {
@@ -134,10 +134,10 @@ int main()
 						 	f2=1;
 						 	USART_voidTRANSMIT('\n');
 						 	USART_voidTRANSMIT('\r');
-						 	LCD_SendInsturction4BitMode(0x01);
-						 	LCD_SendString4BitMode("Password created");
-						 	LCD_GoToXY4BitMode(0,1);
-						 	LCD_SendString4BitMode("Successfully");
+						 	LCD_SendInsturction8BitMode(0x01);
+						 	LCD_SendString8BitMode("Password created");
+						 	LCD_GoToXY8BitMode(0,1);
+						 	LCD_SendString8BitMode("Successfully");
 					 }
 					 else if(f3==0 && user_Enter[5]=='3')
 					{
@@ -149,10 +149,10 @@ int main()
 							f3=1;
 							USART_voidTRANSMIT('\n');
 							USART_voidTRANSMIT('\r');
-							LCD_SendInsturction4BitMode(0x01);
-							LCD_SendString4BitMode("Password created");
-							LCD_GoToXY4BitMode(0,1);
-							LCD_SendString4BitMode("Successfully");
+							LCD_SendInsturction8BitMode(0x01);
+							LCD_SendString8BitMode("Password created");
+							LCD_GoToXY8BitMode(0,1);
+							LCD_SendString8BitMode("Successfully");
 					}
 					 else
 					 {
@@ -206,8 +206,8 @@ int main()
 					  		  if(user_num == 0 ||  pass_num == 0 || user_num != pass_num)
 					  				  {
 					  			USART_voidSendString("error");
-					  			LCD_SendInsturction4BitMode(0x01);
-					  			LCD_SendString4BitMode("Error");
+					  			LCD_SendInsturction8BitMode(0x01);
+					  			LCD_SendString8BitMode("Error");
 					  			DIO_SelectOutputValueForPin(GroupA,Pin2,High);
 					  			DIO_SelectOutputValueForPin(GroupA,Pin3,High);
 					  			USART_voidTRANSMIT('\r');
@@ -215,8 +215,8 @@ int main()
 					  					  if(error_counter == 3)
 					  					  {
 					  						USART_voidSendString("There is a  Thief");
-					  						LCD_SendInsturction4BitMode(0x01);
-					  						LCD_SendString4BitMode("You are a thief");
+					  						LCD_SendInsturction8BitMode(0x01);
+					  						LCD_SendString8BitMode("You are a thief");
 					  						  DIO_SelectOutputValueForPin(DIO_PORTA , Pin2 , High);
 					  						  DIO_SelectOutputValueForPin(DIO_PORTA , Pin3 , High);
 					  						  _delay_ms(3000);
@@ -234,8 +234,8 @@ int main()
 					  					DIO_SelectOutputValueForPin(DIO_PORTA , Pin2 , Low);
 					  					  DIO_SelectOutputValueForPin(DIO_PORTA , Pin3 , Low);
 					  					USART_voidSendString("Welcome In your Home \n");
-					  					LCD_SendInsturction4BitMode(0x01);
-					  					LCD_SendString4BitMode("Welcome ");
+					  					LCD_SendInsturction8BitMode(0x01);
+					  					LCD_SendString8BitMode("Welcome ");
 					  					USART_voidTRANSMIT('\n');
 					  					USART_voidTRANSMIT('\r');
 					  					USART_voidTRANSMIT('\n');
@@ -282,29 +282,29 @@ int main()
 					  					  case 'D' :
 					  						DC_Motor_ON_CW();
 					  						DIO_SelectOutputValueForPin(GroupA,Pin2,High);
-					  						LCD_SendInsturction4BitMode(0x01);
-					  						LCD_SendString4BitMode("Fan is running");
+					  						LCD_SendInsturction8BitMode(0x01);
+					  						LCD_SendString8BitMode("Fan is running");
 					  						  break;
 
 					  					  case 'K':
 					  						 DC_Motor_OFF();
 					  						DIO_SelectOutputValueForPin(GroupA,Pin2,High);
-					  						LCD_SendInsturction4BitMode(0x01);
-					  						LCD_SendString4BitMode("Fan is off");
+					  						LCD_SendInsturction8BitMode(0x01);
+					  						LCD_SendString8BitMode("Fan is off");
 					  						break;
 
 					  					  case 'L' :
 					  						DIO_SelectOutputValueForPin(GroupA , Pin4 , High);
 					  						DIO_SelectOutputValueForPin(GroupA,Pin2,High);
-					  						LCD_SendInsturction4BitMode(0x01);
-					  						LCD_SendString4BitMode("Light is on");
+					  						LCD_SendInsturction8BitMode(0x01);
+					  						LCD_SendString8BitMode("Light is on");
 					  						  break;
 
 					  					  case 'F' :
 					  						  DIO_SelectOutputValueForPin(GroupA , Pin4 , Low);
 					  						DIO_SelectOutputValueForPin(GroupA,Pin2,High);
-					  						LCD_SendInsturction4BitMode(0x01);
-					  						LCD_SendString4BitMode("Light is off");
+					  						LCD_SendInsturction8BitMode(0x01);
+					  						LCD_SendString8BitMode("Light is off");
 					  						  break;
 
 					  					  case 'E' :
@@ -327,19 +327,19 @@ void PIRSensor()
 	DIO_ReadInputValueForPin(GroupA,Pin3,&PIR_status);
 	if(PIR_status==High)
 	{
-	LCD_SendInsturction4BitMode(0x01);
-	LCD_GoToXY4BitMode(0,0);
-	LCD_SendString4BitMode("There is ");
-	LCD_GoToXY4BitMode(0,1);
-	LCD_SendString4BitMode("Stranger moving");
+	LCD_SendInsturction8BitMode(0x01);
+	LCD_GoToXY8BitMode(0,0);
+	LCD_SendString8BitMode("There is ");
+	LCD_GoToXY8BitMode(0,1);
+	LCD_SendString8BitMode("Stranger moving");
 	}
 	else if(PIR_status==Low)
 	{
-		LCD_SendInsturction4BitMode(0x01);
-		LCD_GoToXY4BitMode(0,0);
-		LCD_SendString4BitMode("The area");
-		LCD_GoToXY4BitMode(0,1);
-		LCD_SendString4BitMode("is safe");
+		LCD_SendInsturction8BitMode(0x01);
+		LCD_GoToXY8BitMode(0,0);
+		LCD_SendString8BitMode("The area");
+		LCD_GoToXY8BitMode(0,1);
+		LCD_SendString8BitMode("is safe");
 	}
 }
 
@@ -352,15 +352,15 @@ void Arming_system()
 	DIO_ReadInputValueForPin(GroupA,Pin6,&Arming_status);
 	if(Arming_status==High)
 	{
-		LCD_SendInsturction4BitMode(0x01);
-		LCD_GoToXY4BitMode(0,0);
-		LCD_SendString4BitMode("Armed");
+		LCD_SendInsturction8BitMode(0x01);
+		LCD_GoToXY8BitMode(0,0);
+		LCD_SendString8BitMode("Armed");
 	}
 	else if(Arming_status==Low)
 	{
-		LCD_SendInsturction4BitMode(0x01);
-		LCD_GoToXY4BitMode(0,0);
-		LCD_SendString4BitMode("Disarmed");
+		LCD_SendInsturction8BitMode(0x01);
+		LCD_GoToXY8BitMode(0,0);
+		LCD_SendString8BitMode("Disarmed");
 	}
 }
 
@@ -372,12 +372,12 @@ void Door_open()
 	DIO_ReadInputValueForPin(GroupD,Pin7,&door_status);
 	if(door_status==High)
 	{
-		LCD_SendInsturction4BitMode(0x01);
-		LCD_GoToXY4BitMode(0,0);
-		LCD_SendString4BitMode("Door is open");
+		LCD_SendInsturction8BitMode(0x01);
+		LCD_GoToXY8BitMode(0,0);
+		LCD_SendString8BitMode("Door is open");
 	}
 	else
 	{
-		LCD_SendInsturction4BitMode(0x01);
+		LCD_SendInsturction8BitMode(0x01);
 	}
 }
